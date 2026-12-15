@@ -1,0 +1,7 @@
+import test from 'node:test';import assert from 'node:assert/strict';import {seed,pending,eligible,addRequest,assign,accept,archive,decide} from '../public/model.js';
+test('seed and pending',()=>{const s=seed();assert.equal(pending(s),4);assert.deepEqual(eligible(s).map(t=>t.id),['T01','T02'])});
+test('new demo request',()=>{const s=seed();assert.equal(addRequest(s,'individual','Online'),'R03');assert.equal(pending(s),5);assert.throws(()=>addRequest(s,'x','Online'))});
+test('assignment and acceptance do not create client or enrollment',()=>{const s=seed();assign(s,'R01','T01');assert.equal(s.requests[0].status,'assigned');accept(s,'R01');assert.equal(s.requests[0].status,'accepted');assert.equal(s.clients.length,2);assert.equal(s.groups[0].members,1);assert.throws(()=>accept(s,'R01'));assert.throws(()=>assign(s,'R01','T02'))});
+test('invalid assignment and premature acceptance',()=>{const s=seed();assert.throws(()=>assign(s,'R01','T03'));assert.throws(()=>assign(s,'R01',''));assert.throws(()=>accept(s,'R01'));assert.equal(s.requests[0].status,'new')});
+test('archive terminal',()=>{const s=seed();archive(s,'R01');assert.throws(()=>assign(s,'R01','T01'));assert.throws(()=>archive(s,'R01'));assert.equal(pending(s),3)});
+test('finance and practice state transitions',()=>{const s=seed();decide(s,'payments','P01','confirmed');assert.equal(pending(s),3);assert.throws(()=>decide(s,'payments','P01','confirmed'));assert.throws(()=>decide(s,'practice','H01','confirmed'));decide(s,'practice','H01','approved');assert.equal(pending(s),2)});
