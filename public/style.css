@@ -48,3 +48,29 @@ dialog:not(.care-modal){width:min(640px,calc(100% - 24px));padding:0;max-height:
 /* Shared responsive course flow. */
 .unity-series-top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;background:#e6eee8;border-left:3px solid #6b947d;border-radius:5px;margin-bottom:12px}.unity-series-top h3,.unity-series-heading h3{margin:4px 0;font-size:17px;font-weight:700;color:#2d4638}.unity-series-top small,.unity-series-top span,.unity-series-heading small{font-size:11px;color:#687b70}.unity-series-layout{display:grid;grid-template-columns:minmax(180px,30%) minmax(0,1fr);gap:16px;min-height:320px}.unity-series-list{display:flex;flex-direction:column;gap:6px;border-right:1px solid #e1e6e1;padding-right:10px;overflow:auto;max-height:58vh}.unity-series-step{display:flex;align-items:center;gap:8px;background:#f5f7f5;border:1px solid #e3e8e4;padding:6px;border-radius:4px}.unity-series-step span{color:#5d7768;font-size:11px;min-width:20px;text-align:center}.unity-series-step button{border:0;background:transparent;color:inherit;text-align:left;flex:1;padding:8px 4px;font-size:13px;font-weight:600;white-space:normal;overflow-wrap:anywhere;box-shadow:none}.unity-series-step.is-current{background:#e2eee7;border-color:#95b9a2;color:#234c38}.unity-series-content{min-width:0;padding:4px 2px 8px}.unity-series-heading{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;border-bottom:1px solid #e0e6df;padding-bottom:10px;margin-bottom:12px}.unity-series-heading>div:last-child{display:flex;gap:5px;flex-wrap:wrap}.unity-series-bottom{display:flex;justify-content:space-between;align-items:center;gap:8px;border-top:1px solid #e1e6e1;margin-top:18px;padding-top:12px}.unity-series-empty{padding:30px;text-align:center;background:#f8faf8}.unity-series .unity-lib-exercise-image img{max-height:300px;width:100%;object-fit:contain}.unity-series .unity-lib-file{overflow-wrap:anywhere}.unity-series-modal{width:min(980px,94vw)!important;max-width:980px!important;max-height:92vh;overflow:auto}.unity-series .unity-lib-exercise{padding:0}.unity-series-heading .controls{justify-content:flex-end}
 @media(max-width:680px){.unity-series-layout{grid-template-columns:1fr;gap:12px}.unity-series-list{max-height:200px;border-right:0;border-bottom:1px solid #e1e6e1;padding-right:0;padding-bottom:8px}.unity-series-top,.unity-series-heading{flex-wrap:wrap}.unity-series-modal{width:96vw!important}.unity-series-content{padding:0}}
+
+/* Expanded library workspace: nearly full window, no second theme page. */
+dialog.unity-series-modal{width:min(1480px,96vw)!important;max-width:96vw!important;height:94vh;max-height:94vh!important;overflow:auto;box-sizing:border-box}
+dialog.unity-series-modal .unity-series-layout{grid-template-columns:minmax(232px,25%) minmax(0,1fr);gap:24px;min-height:60vh}
+dialog.unity-series-modal .unity-series-list{max-height:70vh}
+dialog.unity-series-modal .unity-series-content{padding:10px 12px 16px}
+dialog.unity-series-modal>.heading,dialog.unity-series-modal>.dialogtop{position:sticky;top:0;z-index:5;background:#edf3ef;border-bottom:1px solid #cadbd0;padding:12px 16px;margin:0 0 12px}
+dialog.unity-series-modal>.heading button[aria-label="Κλείσιμο"],dialog.unity-series-modal>.dialogtop button{font-size:23px;min-width:42px;min-height:42px}
+.unity-panel-back{margin:0 0 14px}
+dialog.unity-theme-modal .unity-lib-grid{grid-template-columns:repeat(auto-fill,minmax(min(260px,100%),1fr));gap:18px}
+@media(max-width:680px){dialog.unity-series-modal{width:98vw!important;max-width:98vw!important;height:96vh;max-height:96vh!important}dialog.unity-series-modal .unity-series-layout{grid-template-columns:minmax(0,1fr);min-height:0;gap:12px}dialog.unity-series-modal .unity-series-list{max-height:28vh}dialog.unity-series-modal .unity-series-content{padding:4px 0}}
+
+/* Live recipient matches and the complete HTML email preview. */
+#inst-recipient-list{max-height:350px;overflow:auto;border:1px solid #e1e6e1;border-radius:6px;padding:8px 12px;margin:10px 0;background:#fbfcfb}
+#inst-recipient-list .inst-check{padding:7px 4px;margin:0;border-bottom:1px solid #e7ebe8;cursor:pointer}
+#inst-recipient-list .inst-check:last-child{border-bottom:0}
+#inst-recipient-list .inst-check small{display:block;color:#697970;font-size:12px}
+.recipient-mode:empty{display:none}.recipient-mode select{display:block;width:100%;margin-top:5px}
+#inst-to-names{display:flex;flex-wrap:wrap;gap:5px}#inst-to-names small{background:#e8f0ea;border-radius:4px;padding:3px 7px}
+dialog.mail-preview-modal{width:min(1100px,96vw)!important;max-width:96vw!important;max-height:94vh!important}
+.mail-preview-meta{display:grid;gap:5px;padding:4px 0 12px;overflow-wrap:anywhere}
+.mail-preview-meta small{color:#65776e}
+.compose-mail-frame{display:block;width:100%;height:64vh;min-height:300px;border:1px solid #dfe6e0;background:#f4f1ea}
+.mail-preview-actions{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:12px 0 0}
+.mail-preview-actions p{margin:0 auto 0 0}.mail-preview-actions button{min-height:42px}
+@media(max-width:600px){.compose-mail-frame{height:60vh}.mail-preview-actions{justify-content:stretch}.mail-preview-actions button{flex:1}}
