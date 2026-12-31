@@ -23,7 +23,7 @@ test('theme opens immediately, series returns to same panel; group selection, se
  view='library';render();const theme=s.libraryThemes[0];
  await click('theme',theme.id);assert.equal(title,theme.title);assert(classes.has('unity-series-modal'));assert.match(body,/Σειρές και φάκελοι ασκήσεων/);assert.match(element('page').innerHTML,/Άνοιγμα θεματικής/);
  const series=s.librarySeries.find(x=>x.themeId===theme.id);
- if(series){await click('folder',series.id);assert.match(body,/unity-series-layout/);assert.match(body,/inst-themeview/);await click('themeview');assert.equal(title,theme.title);}
+ if(series){await click('folder',series.id);assert.match(body,/unity-series-layout/);assert.match(body,/inst-themeview/);assert.match(body,/Περιγραφή της άσκησης/);assert.doesNotMatch(body,/<h3>Εισαγωγικές ασκήσεις<\/h3>/);const exercise=s.libraryItems.find(x=>x.seriesId===series.id);await click('editexercise',exercise.id);assert.match(body,/data-rich-editor/);assert.match(body,/name="allowPrint" checked/);assert.match(body,/name="richDescription"/);await click('themeview');assert.equal(title,theme.title);}
  // Individual tab contains every client, no misleading group selector.
  view='communication';await click('kind','clients');assert.doesNotMatch(element('page').innerHTML,/id="inst-recipient-group"/);for(const x of s.clients)assert.ok(element('page').innerHTML.includes(x.name));
  type('inst-recipient-query','Αλεξανδρα');assert.match(element('inst-recipient-list').innerHTML,/Αλεξάνδρα/);assert.doesNotMatch(element('inst-recipient-list').innerHTML,/Μιχάλης/);

@@ -1,4 +1,4 @@
-export const brandDefaults=Object.freeze({logo:'https://demo.unityenergetics.org/wp-content/uploads/2026/05/image.png',footerLogo:'https://demo.unityenergetics.org/wp-content/uploads/2026/11/Ανώνυμο-σχέδιο-4-scaled.png',therapy:'https://demo.unityenergetics.org/wp-content/uploads/2026/12/unity-under-sun-stockcake.jpg',student:'https://demo.unityenergetics.org/wp-content/uploads/2026/09/istockphoto-1411029939-612x612-1.jpg',canvas:''});
+export const brandDefaults=Object.freeze({logo:'https://demo.unityenergetics.org/wp-content/uploads/2026/05/image.png',footerLogo:'https://demo.unityenergetics.org/wp-content/uploads/2026/11/9b097d05-f713-4f53-80a3-8ab94c2bcd78.png',therapy:'https://demo.unityenergetics.org/wp-content/uploads/2026/12/unity-under-sun-stockcake.jpg',student:'https://demo.unityenergetics.org/wp-content/uploads/2026/09/istockphoto-1411029939-612x612-1.jpg',canvas:''});
 export const apps={therapy:'Therapy Portal',student:'Student Portal',canvas:'Canvas / Map Studio'};
 const base={app:'therapy',signature:'Γραμματεία θεραπευτικών υπηρεσιών',note:'',button:'',link:'',subtitle:'UNITY THERAPY PORTAL'};
 export const templates=Object.freeze([
