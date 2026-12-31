@@ -150,3 +150,10 @@ dialog.unity-exercise-edit-modal{width:min(980px,96vw)!important;max-width:96vw!
 .library-new.unread,.client-notice.library-new.unread{background:#e8f3ff!important;color:#165c9a!important;border-left:3px solid #377fbc!important}.unity-new-label{display:inline-block;background:#dbeeff;color:#185e9b;font-size:11px;font-weight:700;padding:3px 7px;border-radius:4px;margin-left:6px}.unity-network-row{display:flex;align-items:center;gap:12px;padding:12px;border-bottom:1px solid #dbe5e0;flex-wrap:wrap}.unity-network-row>div{flex:1;min-width:180px}.unity-network-row small{display:block}.unity-network{margin:20px 0}.unity-share-summary{margin:10px 0 0}
 
 h1 .unity-tooltip,h2 .unity-tooltip,h3 .unity-tooltip,h4 .unity-tooltip{left:0;right:auto}
+.agreement-profile-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.agreement-profile-item{min-width:0;background:#f5f8f6;border:1px solid #d5e0d9;border-radius:6px;padding:14px}
+.agreement-profile-item legend{font-weight:700;color:#315b50;padding:0 6px}
+.agreement-profile-item p{margin:8px 0;font-size:13px}
+.agreement-profile-item label{display:block;margin:9px 0}
+.agreement-profile-item [hidden]{display:none!important}
+.registry-invite-list{max-height:300px;overflow:auto}

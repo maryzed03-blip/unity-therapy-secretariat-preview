@@ -1,0 +1,14 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import {seed} from '../public/model.js';
+import {saveInterested,parseContacts,previewInvitations,promoteInterested} from '../public/registry.js';
+import {saveClient} from '../public/care.js';
+import {saveAgreement,agreementAt} from '../public/cooperation.js';
+import {saveProfileAgreements} from '../public/agreement-profile.js';
+import {advanced} from '../public/directory-ui.js';
+import {practiceFilter} from '../public/cooperation-ui.js';
+import {help} from '../public/portal-help.js';
+import {today} from '../public/education.js';
+test('one tooltip only; dynamic catalog options not hardcoded',()=>{assert.doesNotMatch(help('practice'),/ title=/);const s=seed();s.educationCatalog=[{code:'new-prog',title:'Νέο πρόγραμμα',duration_years:6}];assert.match(advanced({},s),/Νέο πρόγραμμα/);assert.match(advanced({},s),/6ο έτος/);assert.match(practiceFilter({},s),/new-prog/);assert.doesNotMatch(practiceFilter({},s),/Συμβουλευτική/);});
+test('bulk parse rejects duplicate and invalid email; promotion retains stable id',()=>{const s=seed();s.interested=[];const rows=parseContacts('Όνομα\tEmail\tΤηλέφωνο\nΔοκιμή Όνομα\tnew@example.invalid\t6900000000\nΔιπλό\tNEW@example.invalid\nΛάθος\tbad',s);assert.equal(rows.length,3);assert.equal(rows[0].error,'');assert.ok(rows[1].error&&rows[2].error);const p=saveInterested(s,null,rows[0]);assert.equal(previewInvitations([p]),1);assert.equal(previewInvitations([p]),0);assert.throws(()=>saveClient(s,null,{...p,source:'Ινστιτούτο'}));const c=promoteInterested(s,p.id,saveClient,{source:'Ινστιτούτο',assignedTherapist:'institute'});assert.equal(c.id,p.id);assert.equal(c.account,'preview');assert.equal(s.interested.length,0);assert.equal(c.assignedTherapist,'institute');});
+test('general default, specific exception and return to default; atomic rate changes',()=>{const s=seed();saveAgreement(s,{therapist:'',category:'referral',unit:'percent',from:'2020-01-01',amount:'20'});saveAgreement(s,{therapist:'T01',category:'referral',unit:'session',from:'2020-01-02',amount:'5'});assert.equal(agreementAt(s,'T01','referral').amount,500);assert.equal(agreementAt(s,'T02','referral').amount,2000);saveProfileAgreements(s,s.therapists[0],{rate_referral_mode:'inherit',rate_referral_from:today()});assert.equal(agreementAt(s,'T01','referral').amount,2000);const n=s.agreements.length;assert.throws(()=>saveProfileAgreements(s,s.therapists[0],{rate_athens_mode:'special',rate_athens_unit:'percent',rate_athens_amount:'4',rate_athens_from:today(),rate_thessaloniki_mode:'special',rate_thessaloniki_unit:'percent',rate_thessaloniki_amount:'888',rate_thessaloniki_from:today()}));assert.equal(s.agreements.length,n);});
