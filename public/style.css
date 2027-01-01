@@ -157,3 +157,36 @@ h1 .unity-tooltip,h2 .unity-tooltip,h3 .unity-tooltip,h4 .unity-tooltip{left:0;r
 .agreement-profile-item label{display:block;margin:9px 0}
 .agreement-profile-item [hidden]{display:none!important}
 .registry-invite-list{max-height:300px;overflow:auto}
+
+/* Compact mobile-first navigation, touch controls and local content scrolling. */
+.mobile-menu-toggle{display:none}
+@media(max-width:720px){
+ .layout,.layout.has-right{display:block;min-width:0}
+ .layout>aside:not(.right){position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:4px 10px;height:auto;min-height:0;padding:12px 14px;border:0;border-bottom:1px solid #dfe6e1;background:white}
+ .layout>aside:not(.right) .brand{margin:0;grid-column:1;grid-row:1;font-size:21px}
+ .layout>aside:not(.right)>small,.layout>aside:not(.right)>.product{grid-column:1;grid-row:2;margin:0;font-size:11px}
+ .layout>aside>.mobile-menu-toggle{grid-row:1/span 2;grid-column:2;display:flex;align-items:center;justify-content:center;min-height:44px;min-width:75px;border:1px solid #c9d8ce;border-radius:8px;color:#234d3d;background:#edf3ee;font-size:14px;font-weight:650}
+ .layout>aside:not(.right)>nav{grid-column:1/-1;display:none;margin:5px 0 0;padding:4px 0;max-height:60dvh;overflow-y:auto}
+ .layout>aside:not(.right).mobile-nav-open>nav{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+ .layout>aside:not(.right)>nav button,.layout>aside:not(.right)>nav a{min-height:44px;white-space:normal;text-align:left;font-size:14px;max-width:100%}
+ .layout>aside:not(.right)>nav .navlabel{margin-top:8px}
+ .layout>aside:not(.right)>.sidefoot,.layout>aside:not(.right)>footer{display:none}
+ main{min-width:0;max-width:100%;padding:12px!important}
+ .top,.heading,main>header,.controls{flex-wrap:wrap;gap:8px;min-width:0}
+ .panel,.cards,.card,.docgrid,.formgrid{min-width:0;max-width:100%}
+ .formgrid,.docgrid{grid-template-columns:minmax(0,1fr)}
+ h1{font-size:clamp(22px,6vw,27px);overflow-wrap:anywhere}
+ h2,h3{overflow-wrap:anywhere}
+ input:not([type=checkbox]):not([type=radio]),select,textarea{font-size:16px;max-width:100%;min-width:0}
+ button:not(.event):not(.day):not(.info-button):not(.info-dot):not(.help-icon){min-height:44px}
+ .controls>button,.modalfoot>button{max-width:100%;white-space:normal}
+ .right.session-right{position:static;width:auto;max-width:100%;min-width:0;height:auto;margin:8px 12px;overflow:visible}
+ .panel-resizer{display:none!important}
+ dialog{max-width:calc(100vw - 12px)!important;width:min(100%,calc(100vw - 12px))!important;max-height:94dvh!important;padding:12px;overflow:auto}
+ dialog .modalfoot{flex-wrap:wrap}
+ .table-wrap,.table-scroll,.finance-table-wrap,.scroll-table,.tablewrap{max-width:100%;overflow-x:auto}
+ .panel:has(>table){overflow-x:auto}
+ .calendar .day{min-width:0}
+ .calendar .event{overflow-wrap:anywhere}
+}
+@media print{.mobile-menu-toggle{display:none!important}}
